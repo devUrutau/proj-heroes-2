@@ -1,0 +1,49 @@
+Cabeçalho fixo visível em todas as telas
+<header style="background: #1976d2;
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center">
+
+  <h1 style="margin: 0;">Portal dos Heróis (SPA)</h1>
+
+    <!-- Menu de navegação declarativa com routerLink -->
+  <nav style="display: flex; gap: 12px;">
+    <a mat-button routerLink="/herois"routerLinkActive="link-ativo" style="color: white;">
+      <mat-icon>list</mat-icon> Catálogo
+    </a>
+
+    <a mat-button routerLink="/sobre" routerLinkActive="link-ativo" style="color: whit      e;">
+      <mat-icon>info</mat-icon> Sobre
+    </a>
+  </nav>
+
+</header>
+
+  
+<!-- src/app/app.component.html -->
+<mat-toolbar color="primary" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 64px; height: auto; padding: 8px 16px;">
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <mat-icon>shield</mat-icon>
+    <span>Liga dos Super-Heróis</span>
+  </div>
+  <nav style="display: flex; gap: 8px;">
+    <a mat-button routerLink="/herois">Catálogo</a>
+    <a mat-button routerLink="/sobre">Sobre</a>
+    <a mat-raised-button color="accent" routerLink="/herois/novo">
+      <mat-icon>add</mat-icon> Novo Herói
+    </a>
+  </nav>
+</mat-toolbar>
+
+<main style="padding: 20px;">
+  <router-outlet></router-outlet>
+</main>
+
+  
+  <!-- Rodapé fixo em todas as páginas -->
+  <footer style="text-align: center; padding: 16px; color: #666; border-top: 1px solid #ddd;">
+    <p>© 2026 Senac RJ — Formação Full-Stack</p>
+  </footer>
+  

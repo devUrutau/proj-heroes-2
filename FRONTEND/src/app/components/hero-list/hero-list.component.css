@@ -1,0 +1,34 @@
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  
+  .full-width {
+    width: 100%;
+  }
+  
+  .loading-box {
+    padding: 30px;
+    text-align: center;
+    color: #666;
+  }
+  
+  .badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  
+  .badge.marvel {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+  
+  .badge.dc {
+    background-color: #e3f2fd;
+    color: #1565c0;
+  }
+  

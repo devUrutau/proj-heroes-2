@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "nome": "Homem de Ferro",
+    "poder": "Armadura de alta tecnologia e intelecto genial",
+    "universo": "Marvel",
+    "ativo": true
+  },
+  {
+    "id": 2,
+    "nome": "Batman",
+    "poder": "Mestre em artes marciais, estratégia e recursos ilimitados",
+    "universo": "DC",
+    "ativo": true
+  },
+  {
+    "id": 3,
+    "nome": "Tempestade",
+    "poder": "Manipulação climática e controle elemental",
+    "universo": "Marvel",
+    "ativo": false
+  },
+  {
+    "id": 4,
+    "nome": "homem-libélula",
+    "poder": "não identificado",
+    "universo": "DC",
+    "ativo": true
+  }
+]

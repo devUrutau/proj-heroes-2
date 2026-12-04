@@ -1,0 +1,19 @@
+.form-container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.w-full {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+  

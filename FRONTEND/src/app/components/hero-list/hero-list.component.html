@@ -1,0 +1,79 @@
+<!-- src/app/components/hero-list/hero-list.component.html (substitua apenas o bloco <header> no topo) -->
+<header class="header-container" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <div>
+    <h2>Catálogo Oficial de Super-Heróis</h2>
+    <p>Consulte os heróis carregados diretamente da API NestJS.</p>
+  </div>
+  <!-- ◄── ADICIONE ESTE BOTÃO AQUI -->
+  <a mat-raised-button color="primary" routerLink="/herois/novo">
+    <mat-icon>add</mat-icon> Novo Herói
+  </a>
+</header>
+
+<div *ngIf="carregando" class="loading-box">
+  <p>Conectando à API NestJS...</p>
+</div>
+
+<table mat-table [dataSource]="herois" class="mat-elevation-z2 full-width" *ngIf="!carregando">
+  <!-- ID -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>#ID</th>
+    <td mat-cell *matCellDef="let heroi">#{{ heroi.id }}</td>
+  </ng-container>
+
+  <!-- Nome -->
+  <ng-container matColumnDef="nome">
+    <th mat-header-cell *matHeaderCellDef>Nome</th>
+    <td mat-cell *matCellDef="let heroi"><strong>{{ heroi.nome }}</strong></td>
+  </ng-container>
+
+  <!-- Universo -->
+  <ng-container matColumnDef="universo">
+    <th mat-header-cell *matHeaderCellDef>Universo</th>
+    <td mat-cell *matCellDef="let heroi">
+      <span class="badge" [class.marvel]="heroi.universo === 'Marvel'" [class.dc]="heroi.universo === 'DC'">
+        {{ heroi.universo }}
+      </span>
+    </td>
+  </ng-container>
+
+  <!-- Poder -->
+  <ng-container matColumnDef="poder">
+    <th mat-header-cell *matHeaderCellDef>Superpoder</th>
+    <td mat-cell *matCellDef="let heroi">{{ heroi.poder }}</td>
+  </ng-container>
+
+  <!-- Ativo -->
+  <ng-container matColumnDef="ativo">
+    <th mat-header-cell *matHeaderCellDef>Status</th>
+    <td mat-cell *matCellDef="let heroi">
+      <span [class.ativo]="heroi.ativo" [class.inativo]="!heroi.ativo">
+        {{ heroi.ativo ? '🟢 Ativo' : '🔴 Inativo' }}
+      </span>
+    </td>
+  </ng-container>
+
+  <!-- Ações -->
+   <!-- src/app/components/hero-list/hero-list.component.html (substitua apenas a coluna "acoes" no final da <table>) -->
+  <ng-container matColumnDef="acoes">
+    <th mat-header-cell *matHeaderCellDef>Ações</th>
+    <td mat-cell *matCellDef="let heroi">
+      <!-- Ver Ficha (já existente) -->
+      <a mat-icon-button color="primary" [routerLink]="['/herois', heroi.id]" title="Ver Ficha">
+        <mat-icon>visibility</mat-icon>
+      </a>
+      <!-- ◄── ADICIONE ESTE BOTÃO (Editar) -->
+      <a mat-icon-button color="accent" [routerLink]="['/herois/editar', heroi.id]" title="Editar Herói">
+        <mat-icon>edit</mat-icon>
+      </a>
+      <!-- ◄── ADICIONE ESTE BOTÃO (Remover) -->
+      <button mat-icon-button color="warn" (click)="remover(heroi.id)" title="Remover Herói">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

@@ -1,0 +1,45 @@
+<!-- src/app/components/hero-form/hero-form.component.html -->
+<div style="max-width: 500px; margin: 30px auto; padding: 0 16px;">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ idHeroi ? 'Editar Herói #' + idHeroi : 'Cadastrar Novo Herói' }}</mat-card-title>
+      <mat-card-subtitle>Preencha os dados do registro</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content style="margin-top: 16px;">
+      <form [formGroup]="heroForm" (ngSubmit)="salvar()">
+        <!-- Nome -->
+        <mat-form-field appearance="outline" style="width: 100%; margin-bottom: 12px;">
+          <mat-label>Nome do Herói</mat-label>
+          <input matInput formControlName="nome" placeholder="Ex: Peter Parker">
+          <mat-error *ngIf="heroForm.get('nome')?.invalid">O nome é obrigatório</mat-error>
+        </mat-form-field>
+
+        <!-- Universo -->
+        <mat-form-field appearance="outline" style="width: 100%; margin-bottom: 12px;">
+          <mat-label>Universo</mat-label>
+          <mat-select formControlName="universo">
+            <mat-option value="Marvel">Marvel</mat-option>
+            <mat-option value="DC">DC</mat-option>
+            <mat-option value="Independente">Independente</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Poder -->
+        <mat-form-field appearance="outline" style="width: 100%; margin-bottom: 16px;">
+          <mat-label>Superpoder</mat-label>
+          <input matInput formControlName="poder" placeholder="Ex: Sentido aranha e teias">
+          <mat-error *ngIf="heroForm.get('poder')?.invalid">O superpoder é obrigatório</mat-error>
+        </mat-form-field>
+
+        <!-- Botões de Ação -->
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="heroForm.invalid">
+            Salvar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
